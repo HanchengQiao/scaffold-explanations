@@ -1,0 +1,33 @@
+{
+  "name": "scaffold-explanations",
+  "version": "1.0.0",
+  "description": "Ground every load-bearing prerequisite before using it in an explanation.",
+  "author": {
+    "name": "HanchengQiao",
+    "url": "https://github.com/HanchengQiao"
+  },
+  "homepage": "https://github.com/HanchengQiao/scaffold-explanations",
+  "repository": "https://github.com/HanchengQiao/scaffold-explanations",
+  "license": "MIT",
+  "keywords": [
+    "explanations",
+    "prerequisites",
+    "learning",
+    "codex-skill",
+    "chatgpt-skill"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Scaffold Explanations",
+    "shortDescription": "Ground prerequisites before explaining difficult ideas",
+    "longDescription": "Reconstructs the relevant knowledge context, grounds every load-bearing prerequisite, and adds only the smallest safe bridge from understanding into use.",
+    "developerName": "HanchengQiao",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Explain this concept without assuming unstated technical prerequisites.",
+      "Help me find and repair the logic gap in this explanation.",
+      "Explain this step from the lowest plausible shared knowledge level."
+    ]
+  }
+}

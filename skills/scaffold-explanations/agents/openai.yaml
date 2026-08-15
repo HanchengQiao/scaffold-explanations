@@ -1,0 +1,7 @@
+interface:
+  display_name: "Scaffold Explanations"
+  short_description: "Ground concepts, then bridge safely into use"
+  default_prompt: "Use $scaffold-explanations to reconstruct the relevant knowledge context, ground every load-bearing prerequisite, and add a minimal prerequisite-safe operational bridge when it helps."
+
+policy:
+  allow_implicit_invocation: true

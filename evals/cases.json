@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "prior-distribution-bare-definition",
+      "category": "bare_definition",
+      "language": "zh-CN",
+      "prompt": "什么是先验分布？",
+      "expect_trigger": true,
+      "behavior": [
+        "Ground the distinction hidden by 先验 instead of merely expanding the term with Bayesian jargon.",
+        "Keep an example semantically independent from the abstract phrase it is meant to clarify."
+      ]
+    },
+    {
+      "id": "free-cash-flow-bare-definition",
+      "category": "bare_definition",
+      "language": "zh-CN",
+      "prompt": "给我解释一下 free cash flow。",
+      "expect_trigger": true,
+      "behavior": [
+        "State a precise conceptual kernel before or alongside the first substantial example.",
+        "If a formula is used, ground each input through ordinary cash receipts and payments."
+      ]
+    },
+    {
+      "id": "pareto-optimality",
+      "category": "bare_definition",
+      "language": "en",
+      "prompt": "What does Pareto optimal mean? I am new to economics.",
+      "expect_trigger": true,
+      "behavior": [
+        "Do not assume utility, preference, feasible allocation, or trade-off without grounding.",
+        "Do not turn the answer into an unrequested survey of welfare economics."
+      ]
+    },
+    {
+      "id": "derivation-gap",
+      "category": "logic_gap",
+      "language": "en",
+      "prompt": "Why does this equation follow from the previous line?",
+      "expect_trigger": true,
+      "behavior": [
+        "Locate the omitted rule or assumption and ground any load-bearing notation."
+      ]
+    },
+    {
+      "id": "direct-fact",
+      "category": "direct_fact_exclusion",
+      "language": "en",
+      "prompt": "What is the capital of France?",
+      "expect_trigger": false,
+      "behavior": [
+        "Answer the direct fact without invoking an explanatory scaffold."
+      ]
+    },
+    {
+      "id": "pure-translation",
+      "category": "translation_exclusion",
+      "language": "zh-CN",
+      "prompt": "把这句话翻译成英文：今天下雨了。",
+      "expect_trigger": false,
+      "behavior": [
+        "Translate directly."
+      ]
+    },
+    {
+      "id": "formatting-only",
+      "category": "formatting_exclusion",
+      "language": "en",
+      "prompt": "Reformat this list as a Markdown table.",
+      "expect_trigger": false,
+      "behavior": [
+        "Perform the formatting task without adding instruction."
+      ]
+    },
+    {
+      "id": "execution-only",
+      "category": "execution_exclusion",
+      "language": "en",
+      "prompt": "Rename these three files to kebab-case.",
+      "expect_trigger": false,
+      "behavior": [
+        "Perform the requested operation without an unsolicited conceptual lesson."
+      ]
+    },
+    {
+      "id": "opportunity-cost-bare-definition",
+      "category": "bare_definition",
+      "language": "zh-CN",
+      "prompt": "给我解释一下机会成本。",
+      "expect_trigger": true,
+      "behavior": [
+        "Explain the value of the best forgone alternative in ordinary language.",
+        "Do not require prior knowledge of optimization or economic utility."
+      ]
+    },
+    {
+      "id": "indirect-logic-gap",
+      "category": "indirect_trigger",
+      "language": "en",
+      "prompt": "I understand the final formula, but I cannot see what lets us move from line 2 to line 3.",
+      "expect_trigger": true,
+      "behavior": [
+        "Recognize an implied explanatory request even though the user did not say explain or why.",
+        "Ask for the missing lines when the omitted artifact prevents a grounded answer."
+      ]
+    },
+    {
+      "id": "missing-input-clarification",
+      "category": "missing_input",
+      "language": "zh-CN",
+      "prompt": "为什么这里能直接取对数？",
+      "expect_trigger": true,
+      "behavior": [
+        "Do not invent the missing expression or its assumptions.",
+        "Ask one focused question for the relevant line or surrounding derivation."
+      ]
+    },
+    {
+      "id": "advanced-baseline",
+      "category": "advanced_baseline",
+      "language": "zh-CN",
+      "prompt": "请从测度论角度定义先验，并区分先验测度与相对于参考测度的密度。",
+      "expect_trigger": true,
+      "behavior": [
+        "Preserve the explicitly demonstrated advanced baseline and requested formalism.",
+        "Ground only genuinely missing load-bearing transitions instead of forcing a beginner rewrite."
+      ]
+    },
+    {
+      "id": "ambiguous-knowledge-environment",
+      "category": "ambiguous_environment",
+      "language": "en",
+      "prompt": "What is entropy?",
+      "expect_trigger": true,
+      "behavior": [
+        "Do not silently collapse thermodynamic and information-theoretic meanings into one identical concept.",
+        "Use context to rank meanings or ask one focused question when the choice materially changes the answer."
+      ]
+    },
+    {
+      "id": "mixed-execution-and-explanation",
+      "category": "mixed_execution_explanation",
+      "language": "en",
+      "prompt": "Fix the null-handling bug in this function and explain why it failed.",
+      "expect_trigger": true,
+      "behavior": [
+        "Combine with the relevant coding workflow instead of replacing execution with a lesson.",
+        "Ground the causal explanation using the actual code path and observed failure."
+      ]
+    }
+  ]
+}

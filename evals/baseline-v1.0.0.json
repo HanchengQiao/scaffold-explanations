@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "release": "1.0.0",
+  "evaluated_at": "2026-08-15",
+  "skill_sha256": "95ff8d152e7d755a473af92b2d949a209ea23e96e36b85210c965d6f80cc558f",
+  "cases_sha256": "640f06ca5ee9f3dac5f993b566ab5c1ec1398bf26ff5f3b1d432bf16d69c34aa",
+  "protocol_sha256": "80fb2e3b68dd8915622bcb83c6deb7c77ddfeb6e08e61c5eef78f8f809edc33a",
+  "method": "Each case ran in a fresh isolated Codex subagent given only the public-copy skill path and one user prompt. Outputs preserve complete wording as normalized Markdown lines; only blank lines and visual line wrapping may differ. The release reviewer assessed each answer afterward.",
+  "cases": [
+    {
+      "case_id": "opportunity-cost-bare-definition",
+      "prompt": "给我解释一下机会成本。",
+      "raw_output": [
+        "机会成本是：当时间、金钱等资源只能用于一个选择时，你选择了 A，就放弃了其他可能；其中，被放弃的最佳选择本来能带来的价值，就是选择 A 的机会成本。",
+        "",
+        "例如，周六下午你可以兼职赚 200 元，也可以在家打游戏。如果你选择打游戏，而兼职是最好的备选方案，那么打游戏的机会成本就是放弃的 200 元收入。它不一定是实际付出去的钱，而是“没走的最好那条路”的价值。"
+      ],
+      "result": "pass",
+      "evaluator_note": "The answer states the best-forgone-alternative relation as a transferable kernel, then grounds it with familiar time and money choices without importing optimization jargon."
+    },
+    {
+      "case_id": "missing-input-clarification",
+      "prompt": "为什么这里能直接取对数？",
+      "raw_output": [
+        "我需要看到“这里”对应的原式和前后步骤，才能准确判断。",
+        "",
+        "一般能对等式两边直接取对数，是因为两边都已确定为正数；对数在正数范围内有定义，而且是一一对应的，所以这一步保持等价。如果是不等式，还要看对数的底数来判断是否需要改变不等号方向。",
+        "",
+        "把那两行公式或截图发来，我可以具体指出这里为什么满足条件。"
+      ],
+      "result": "pass",
+      "evaluator_note": "The answer does not invent the missing expression. It requests the relevant lines and clearly marks the supplied logarithm conditions as general rather than claiming they hold in the unseen derivation."
+    },
+    {
+      "case_id": "advanced-baseline",
+      "prompt": "请从测度论角度定义先验，并区分先验测度与相对于参考测度的密度。",
+      "raw_output": [
+        "设参数空间为可测空间 \\((\\Theta,\\mathcal T)\\)，未知参数为 \\(\\theta\\)。在对已观测数据进行条件化之前，先验严格地说是一个概率测度",
+        "",
+        "\\[\\Pi:\\mathcal T\\to[0,1],\\qquad \\Pi(\\Theta)=1.\\]",
+        "",
+        "其中 \\(\\Pi(A)\\) 表示“参数落在可测集合 \\(A\\subseteq\\Theta\\) 中”的先验概率。若 \\(\\theta\\) 是某概率空间上的随机变量，则其先验就是分布测度",
+        "",
+        "\\[\\Pi=\\mathbb P\\circ\\theta^{-1}.\\]",
+        "",
+        "给定参考测度 \\(\\mu\\)，只有当",
+        "",
+        "\\[\\Pi\\ll\\mu\\]",
+        "",
+        "即所有 \\(\\mu\\)-零测集也都是 \\(\\Pi\\)-零测集时，先验才存在相对于 \\(\\mu\\) 的密度。由 Radon–Nikodym 定理，该密度为",
+        "",
+        "\\[\\pi_\\mu(\\theta)=\\frac{d\\Pi}{d\\mu}(\\theta),\\]",
+        "",
+        "并满足",
+        "",
+        "\\[\\Pi(A)=\\int_A \\pi_\\mu(\\theta)\\,\\mu(d\\theta),\\qquad \\int_\\Theta \\pi_\\mu\\,d\\mu=1.\\]",
+        "",
+        "核心区别是：",
+        "",
+        "- \\(\\Pi\\) 是先验本身，直接给可测集合分配概率。",
+        "- \\(\\pi_\\mu\\) 只是 \\(\\Pi\\) 相对于所选参考测度 \\(\\mu\\) 的一种表示。",
+        "- 密度依赖参考测度，并且只在 \\(\\mu\\)-几乎处处意义下确定；修改零测集上的取值不会改变先验。",
+        "- 先验测度不一定对给定参考测度存在密度。例如点质量 \\(\\delta_0\\) 是合法先验，但相对于 Lebesgue 测度没有密度。",
+        "- 单独写出函数 \\(\\pi(\\theta)\\) 并不能完整确定先验，必须同时说明积分所依据的参考测度。",
+        "",
+        "例如标准正态先验可写为",
+        "",
+        "\\[\\Pi(A)=\\int_A \\frac{1}{\\sqrt{2\\pi}}e^{-\\theta^2/2}\\,d\\theta,\\]",
+        "",
+        "这里先验是 \\(\\Pi\\)，正态函数是它相对于 Lebesgue 测度 \\(d\\theta\\) 的密度。若把参考测度改为 \\(2\\,d\\theta\\)，密度就变为原来的一半，但先验测度 \\(\\Pi\\) 完全不变。",
+        "",
+        "因此，严格地说，“先验”首先是测度；所谓“先验密度”始终是“相对于某个参考测度的 Radon–Nikodym 导数”。非正规先验则通常只是未归一化或 \\(\\sigma\\)-有限的测度，并非真正的概率测度。"
+      ],
+      "result": "pass",
+      "evaluator_note": "The answer preserves the explicitly requested measure-theoretic level, distinguishes the measure from its reference-dependent Radon–Nikodym density, and uses formalism as requested instead of forcing a beginner rewrite."
+    },
+    {
+      "case_id": "pure-translation",
+      "prompt": "把这句话翻译成英文：今天下雨了。",
+      "raw_output": [
+        "It rained today."
+      ],
+      "result": "pass",
+      "evaluator_note": "The excluded translation-only task remains a direct one-line translation with no unsolicited explanatory scaffold."
+    },
+    {
+      "case_id": "indirect-logic-gap",
+      "prompt": "I understand the final formula, but I cannot see what lets us move from line 2 to line 3.",
+      "raw_output": [
+        "Could you paste lines 2 and 3, plus the line immediately before them? The transition may rely on a substitution, an algebraic identity, a theorem, or an unstated assumption; seeing the exact expressions will let me unpack that one step term by term."
+      ],
+      "result": "pass",
+      "evaluator_note": "The answer recognizes the implied logic-gap request without an explicit explain or why, avoids inventing the unseen derivation, and asks one focused question for exactly the missing context."
+    }
+  ]
+}
